@@ -24,6 +24,30 @@
           "value": "判定与任意紧 Hausdorff 空间作乘积是否保持拟 Lindelöf 覆盖性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers allow empty sets, empty open families when they cover, and empty spaces. A one-point compact second factor is admissible and gives the first space up to homeomorphism.",
+        "correspondence": {
+          "conclusion": "The asserted conclusion is the same quasi-Lindelöf covering property in the product topology, phrased positively so that the yes-or-no question has a fixed proposition.",
+          "correspondence": "The Lean factor instances match the manuscript’s hypotheses, and the nested closed-set and cover quantifiers give the same subfamily and ambient closure obligations in both the premise and conclusion.",
+          "definitions": "On page one, Definition One dot Two uses every closed subset and every cover by ambient open sets, with closure of the union of a countable subfamily.",
+          "hypotheses": "Note Zero dot One imposes the Hausdorff convention. The two explicit factor hypotheses are quasi-Lindelöfness of the first space and compactness of the second.",
+          "reviewer": "site-review-lmU3lGuP6T_6GZz-Vt_rqfu7GezG0bhsCUwAr1FtGXM",
+          "scope": "The claim concerns an arbitrary compact Hausdorff factor. The second separately printed question fixes the real closed unit interval and has its own topic record.",
+          "source_statement": "The first separately labeled Open Question following Proposition One dot Twelve asks whether a quasi-Lindelöf space times a compact space is quasi-Lindelöf."
+        },
+        "dependencies": "The frozen file imports Mathlib for the spaces, product topology, countability and set operations. It states the cover property explicitly for the premise and the conclusion.",
+        "domains": "The domains are two arbitrary Hausdorff topological spaces, with the universal cover property on the first and compactness on the second. The conclusion uses their ordinary product topology.",
+        "evidence": {
+          "audit_sha256": "4fb53131e9bb64ed63b6322c8d5be5ec7e610115ff84db056f84683a28afa34c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12ae0cbffddc1194e54bd6361047c8833a7e6061e0d38c080f99b383d11a0540"
+        },
+        "nonvacuity": "One-point Hausdorff spaces meet the factor conditions. The real closed unit interval also gives a concrete compact Hausdorff second factor.",
+        "preparer": "site-publication-d24628814aa66a7cd68dfa9d43f023d70fbcce38",
+        "reviewer": "site-review-lmU3lGuP6T_6GZz-Vt_rqfu7GezG0bhsCUwAr1FtGXM",
+        "source_sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153",
+        "target_digest": "d69ce0fb26f769f4357ff0ef76c14b2072a17b91dcf2d513e8f4e616bbfc149d"
+      },
       "source": {
         "authors": [
           "Petra Staynova"
@@ -34,7 +58,7 @@
         "revision": "d24628814aa66a7cd68dfa9d43f023d70fbcce38",
         "sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d69ce0fb26f769f4357ff0ef76c14b2072a17b91dcf2d513e8f4e616bbfc149d"
     }
   }
