@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-194602-4CB8-StaynovaCompactFactorQuasiLindelofProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ and $Y$ be Hausdorff topological spaces with $X$ quasi-Lindelöf and $Y$ compact. Must $X \\times Y$ be quasi-Lindelöf in the product topology?",
+          "title": "Staynova’s compact-factor product question for quasi-Lindelöf spaces",
+          "value": "Determines whether taking a product with an arbitrary compact Hausdorff space preserves the quasi-Lindelöf covering property."
+        },
+        "zh": {
+          "statement": "设 $X$ 和 $Y$ 为 Hausdorff 拓扑空间，其中 $X$ 是拟 Lindelöf 空间，$Y$ 是紧空间。赋予乘积拓扑的 $X \\times Y$ 是否必为拟 Lindelöf 空间？",
+          "title": "Staynova 关于拟 Lindelöf 空间与紧空间乘积的问题",
+          "value": "判定与任意紧 Hausdorff 空间作乘积是否保持拟 Lindelöf 覆盖性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petra Staynova"
+        ],
+        "locator": "Page three, the first unnumbered open question following Proposition One dot Twelve.",
+        "path": "README.md",
+        "prior_credit": "Petra Staynova posed the compact-factor product question in her December 2012 preprint.",
+        "revision": "d24628814aa66a7cd68dfa9d43f023d70fbcce38",
+        "sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153"
+      },
+      "state": "preparing",
+      "target_digest": "d69ce0fb26f769f4357ff0ef76c14b2072a17b91dcf2d513e8f4e616bbfc149d"
+    }
+  }
 }
