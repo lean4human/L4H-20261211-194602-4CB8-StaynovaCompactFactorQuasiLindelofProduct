@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target leaves the spaces unrestricted in size. If either space is empty, the resulting empty product has the covering property.",
+      "clause": "factor-hypotheses",
+      "conclusion": "Under these factor hypotheses the target requires the quasi-Lindelöf covering property on the product.",
+      "definitions": "The Hausdorff convention becomes T2Space for each factor, and compactness of the whole second space becomes CompactSpace Y.",
+      "dependencies": "The fragment uses Mathlib topological-space, Hausdorff and compact-space instances, with no imported product preservation result.",
+      "hypotheses": "Note Zero dot One supplies Hausdorffness of both factors. The first question adds quasi-Lindelöfness of the first space and compactness of the second.",
+      "nonvacuity": "A one-point Hausdorff space is both compact and quasi-Lindelöf, so the two factor conditions are simultaneously realizable.",
+      "quantifiers": "Both carriers and their topologies are universally quantified, with the quasi-Lindelöf premise imposed on the first factor.",
+      "scope_and_credit": "The factor hypotheses belong to Petra Staynova’s first open question after Proposition One dot Twelve and the standing convention on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset satisfies the covering inclusion with the empty family. A nonempty closed subset requires a family with nonempty union.",
+      "clause": "closed-set-and-open-cover",
+      "conclusion": "Every closed subset and open family meeting these conditions is entitled to the existential countable selection in the definition.",
+      "definitions": "Set of sets represents the family. IsOpen applies in the ambient topology, and Set.sUnion forms the union of its members.",
+      "dependencies": "Mathlib supplies IsClosed, IsOpen and the union of a set of sets. The target spells out the same coverage condition in both spaces.",
+      "hypotheses": "IsClosed restricts the subset, each family member is open in the containing space, and inclusion in the family union expresses coverage.",
+      "nonvacuity": "A nonempty space itself is closed and the family consisting of the whole space gives an instance of the open cover conditions.",
+      "quantifiers": "For each closed subset the property quantifies over every family of ambient open sets that covers that subset.",
+      "scope_and_credit": "Staynova records the ambient open cover of any closed subset in Definition One dot Two. The discussion leading to it credits Arhangelski.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite selections, including the empty selection for the empty closed subset, are permitted by the cardinality condition.",
+      "clause": "countable-subfamily",
+      "conclusion": "The existential witness is a subfamily of the original cover and its countability is asserted as a conjunct of the required properties.",
+      "definitions": "The inclusion in the original family and Set.Countable together express an at most countable subfamily. The same selected family serves the closure condition.",
+      "dependencies": "Mathlib Set.Countable expresses at most countably many family members and set inclusion expresses membership in the original cover.",
+      "hypotheses": "Selection is required when the given family is open and covers the closed subset, and it may select only members of that family.",
+      "nonvacuity": "A cover already consisting of a single ambient open set can serve as its own selected family for every closed subset it covers.",
+      "quantifiers": "A selected family exists for each given closed subset and each valid open cover. Its choice may depend on both inputs.",
+      "scope_and_credit": "The selection requirement comes from Staynova’s statement of Arhangelski’s covering property and is applied again to the product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty union has empty closure and suffices for the empty closed subset. Points of a nonempty subset must lie in the stated closure.",
+      "clause": "ambient-closure",
+      "conclusion": "The closed subset lies inside the ambient closure of the selected union, so membership in that closure is the required outcome.",
+      "definitions": "Closure applies to the entire union of the selected family in the ambient topology of the set, on the first factor or on the product.",
+      "dependencies": "Mathlib closure acts on a set in its ambient topological space and Set.sUnion assembles the selected sets before closure.",
+      "hypotheses": "The witness is countable and comes from the given family. The original family covers the closed subset before closure is taken.",
+      "nonvacuity": "If the chosen subfamily already covers the closed subset, inclusion of its union in its own closure gives the required inclusion.",
+      "quantifiers": "For each witness the inclusion holds at every point of the chosen closed subset and the witness is tied to that subset and its cover.",
+      "scope_and_credit": "The overbar in Staynova’s Definition One dot Two spans the union of the selected subfamily. The frozen wording names the ambient space explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty factors yield an empty product, and a one-point compact second factor gives a product homeomorphic to the first factor.",
+      "clause": "product-assertion",
+      "conclusion": "The implication asks positively whether the product satisfies the same covering predicate, with a countable subfamily of the given cover for each closed subset.",
+      "definitions": "The product type carries the product topology. Closedness, openness, unions and the final closure are evaluated in that topology.",
+      "dependencies": "Mathlib supplies the product topology and the operations used in the covering predicate. The target contains no theorem asserting product preservation.",
+      "hypotheses": "The first factor satisfies the entire covering predicate and the second is compact. Both factors have the source’s Hausdorff condition.",
+      "nonvacuity": "The closed unit interval and the one-point space are admissible second factors, so the universal quantifier has concrete instances.",
+      "quantifiers": "For every pair of admissible factors, every closed subset of the product and every ambient open cover admit a countable selection.",
+      "scope_and_credit": "This is Staynova’s first open question on page three. Her next question singles out the closed unit interval and has its own recorded answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12ae0cbffddc1194e54bd6361047c8833a7e6061e0d38c080f99b383d11a0540",
+  "repository": "lean4human/L4H-20261211-194602-4CB8-StaynovaCompactFactorQuasiLindelofProduct",
+  "reviewer_operation": "site-review-lmU3lGuP6T_6GZz-Vt_rqfu7GezG0bhsCUwAr1FtGXM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page-three question, the page-one Hausdorff convention and Definition One dot Two give all obligations. The frozen proposition includes both arbitrary factors, both Hausdorff instances, the compact second factor, the full first-factor covering property, and the corresponding covering property in the product topology. Both uses quantify over every closed subset and every ambient open cover, select an at most countable subfamily of that cover, and require its union’s ambient closure to contain the subset. The separately labeled unit-interval question has its own topic and the paper’s finite discrete results have narrower hypotheses.",
+  "source_digest": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153",
+  "target_id": "proposition"
+}
