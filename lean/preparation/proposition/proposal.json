@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ and $Y$ be Hausdorff topological spaces with $X$ quasi-Lindelöf and $Y$ compact.",
+      "id": "factor-hypotheses",
+      "lean_fragment": "∀ (X : Type*) [TopologicalSpace X] [T2Space X]\n    (Y : Type*) [TopologicalSpace Y] [T2Space Y] [CompactSpace Y],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every closed subset $C \\subseteq Z$ and every family $\\mathcal{U}$ of open subsets of $Z$ covering $C$",
+      "id": "closed-set-and-open-cover",
+      "lean_fragment": "∀ F : Set X, IsClosed F →\n      ∀ cover : Set (Set X), (∀ U ∈ cover, IsOpen U) → F ⊆ Set.sUnion cover",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an at most countable subfamily $\\mathcal{V} \\subseteq \\mathcal{U}$",
+      "id": "countable-subfamily",
+      "lean_fragment": "∃ selected : Set (Set X),\n          selected ⊆ cover ∧ selected.Countable",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $C \\subseteq \\operatorname{cl}_{Z}\\!\\left(\\bigcup \\mathcal{V}\\right)$. The closure is taken in $Z$.",
+      "id": "ambient-closure",
+      "lean_fragment": "selected ⊆ cover ∧ selected.Countable ∧ F ⊆ closure (Set.sUnion selected)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $X \\times Y$ be quasi-Lindelöf in the product topology?",
+      "id": "product-assertion",
+      "lean_fragment": "    ∀ F : Set (X × Y), IsClosed F →\n      ∀ cover : Set (Set (X × Y)), (∀ U ∈ cover, IsOpen U) → F ⊆ Set.sUnion cover →\n        ∃ selected : Set (Set (X × Y)),\n          selected ⊆ cover ∧ selected.Countable ∧ F ⊆ closure (Set.sUnion selected)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d24628814aa66a7cd68dfa9d43f023d70fbcce38",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the preservation claim for every admissible pair and the witness required for each closed subset and its ambient open cover.",
+      "credit": "Petra Staynova posed the first product question on page three of her December 2012 preprint. She credits Arhangelski with the quasi-Lindelöf covering property.",
+      "motivation": "Staynova asks whether taking a product with an arbitrary compact Hausdorff space preserves a covering property that is stronger than weak Lindelöfness.",
+      "statement": "Let $X$ and $Y$ be Hausdorff topological spaces with $X$ quasi-Lindelöf and $Y$ compact. Must $X \\times Y$ be quasi-Lindelöf in the product topology?",
+      "title": "Staynova’s compact-factor product question for quasi-Lindelöf spaces"
+    },
+    "zh": {
+      "contribution": "目标明确量化两个因子的拓扑，并写出对乘积中每个闭集及其任意环境开覆盖所需的至多可数子族及并集闭包条件。",
+      "credit": "Petra Staynova 在二〇一二年十二月的预印本第三页提出这一乘积问题。文中将拟 Lindelöf 覆盖性质归功于 Arhangelski。",
+      "motivation": "Staynova 考察与任意紧 Hausdorff 空间作乘积时，是否保持比弱 Lindelöf 性更强的拟 Lindelöf 覆盖性质。",
+      "statement": "设 $X$ 和 $Y$ 为 Hausdorff 拓扑空间，其中 $X$ 是拟 Lindelöf 空间，$Y$ 是紧空间。赋予乘积拓扑的 $X \\times Y$ 是否必为拟 Lindelöf 空间？",
+      "title": "Staynova 关于拟 Lindelöf 空间与紧空间乘积的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194602-4CB8-StaynovaCompactFactorQuasiLindelofProduct",
+  "review_scope": {
+    "boundary_cases": "The quantifiers allow empty sets, empty open families when they cover, and empty spaces. A one-point compact second factor is admissible and gives the first space up to homeomorphism.",
+    "correspondence": {
+      "conclusion": "The asserted conclusion is the same quasi-Lindelöf covering property in the product topology, phrased positively so that the yes-or-no question has a fixed proposition.",
+      "correspondence": "The Lean factor instances match the manuscript’s hypotheses, and the nested closed-set and cover quantifiers give the same subfamily and ambient closure obligations in both the premise and conclusion.",
+      "definitions": "On page one, Definition One dot Two uses every closed subset and every cover by ambient open sets, with closure of the union of a countable subfamily.",
+      "hypotheses": "Note Zero dot One imposes the Hausdorff convention. The two explicit factor hypotheses are quasi-Lindelöfness of the first space and compactness of the second.",
+      "reviewer": "site-review-lmU3lGuP6T_6GZz-Vt_rqfu7GezG0bhsCUwAr1FtGXM",
+      "scope": "The claim concerns an arbitrary compact Hausdorff factor. The second separately printed question fixes the real closed unit interval and has its own topic record.",
+      "source_statement": "The first separately labeled Open Question following Proposition One dot Twelve asks whether a quasi-Lindelöf space times a compact space is quasi-Lindelöf."
+    },
+    "dependencies": "The frozen file imports Mathlib for the spaces, product topology, countability and set operations. It states the cover property explicitly for the premise and the conclusion.",
+    "domains": "The domains are two arbitrary Hausdorff topological spaces, with the universal cover property on the first and compactness on the second. The conclusion uses their ordinary product topology.",
+    "nonvacuity": "One-point Hausdorff spaces meet the factor conditions. The real closed unit interval also gives a concrete compact Hausdorff second factor.",
+    "preparer": "site-publication-d24628814aa66a7cd68dfa9d43f023d70fbcce38",
+    "reviewer": "site-review-lmU3lGuP6T_6GZz-Vt_rqfu7GezG0bhsCUwAr1FtGXM",
+    "source_sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153",
+    "target_digest": "d69ce0fb26f769f4357ff0ef76c14b2072a17b91dcf2d513e8f4e616bbfc149d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petra Staynova"
+    ],
+    "locator": "Page three, the first unnumbered open question following Proposition One dot Twelve.",
+    "path": "README.md",
+    "prior_credit": "Petra Staynova posed the compact-factor product question in her December 2012 preprint.",
+    "revision": "d24628814aa66a7cd68dfa9d43f023d70fbcce38",
+    "sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153"
+  },
+  "source_digest": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153",
+  "sources": {
+    "README.md": {
+      "sha256": "d3b8635ae28bff2eff8f4b0e1e3366d7d8b5e1e4d6e5f3cb074873b962b7e153"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type*) [TopologicalSpace X] [T2Space X]\n    (Y : Type*) [TopologicalSpace Y] [T2Space Y] [CompactSpace Y],\n    (∀ F : Set X, IsClosed F →\n      ∀ cover : Set (Set X), (∀ U ∈ cover, IsOpen U) → F ⊆ Set.sUnion cover →\n        ∃ selected : Set (Set X),\n          selected ⊆ cover ∧ selected.Countable ∧ F ⊆ closure (Set.sUnion selected)) →\n    ∀ F : Set (X × Y), IsClosed F →\n      ∀ cover : Set (Set (X × Y)), (∀ U ∈ cover, IsOpen U) → F ⊆ Set.sUnion cover →\n        ∃ selected : Set (Set (X × Y)),\n          selected ⊆ cover ∧ selected.Countable ∧ F ⊆ closure (Set.sUnion selected)\n",
+    "state": "preparing",
+    "target_digest": "d69ce0fb26f769f4357ff0ef76c14b2072a17b91dcf2d513e8f4e616bbfc149d"
+  },
+  "target_id": "proposition"
+}
